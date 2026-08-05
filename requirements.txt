@@ -1,0 +1,9 @@
+# PassHolder bağımlılıkları — hepsi yerel çalışır, ağ erişimi gerektirmez.
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0
+cryptography>=42.0          # AES-256-GCM (AEAD)
+argon2-cffi>=23.1          # Argon2id anahtar türetme
+pydantic>=2.6,<3.0
+
+# Testler için (opsiyonel):
+pytest>=8.0

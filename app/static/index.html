@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>PassHolder</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- ================= KİLİT / KURULUM EKRANI ================= -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a1.5 1.5 0 0 1 .75 2.8V19a.75.75 0 0 1-1.5 0v-2.2A1.5 1.5 0 0 1 12 14z"/>
+        </svg>
+        <h1>PassHolder</h1>
+      </div>
+
+      <!-- Kurulum -->
+      <div id="setupForm" hidden>
+        <p class="gate-sub">İlk kez açıyorsunuz. Kasanızı korumak için bir <strong>master parola</strong> belirleyin.</p>
+        <div class="field">
+          <label for="setupPw">Master parola</label>
+          <div class="pw-row">
+            <input id="setupPw" type="password" autocomplete="new-password" placeholder="Güçlü bir parola girin" />
+            <button class="icon-btn" data-toggle="setupPw" title="Göster/Gizle" type="button">
+              <svg class="ic-eye" viewBox="0 0 24 24"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </button>
+          </div>
+          <div class="strength"><div class="strength-bar" id="setupStrengthBar"></div></div>
+          <div class="strength-label" id="setupStrengthLabel"></div>
+        </div>
+        <div class="field">
+          <label for="setupPw2">Master parola (tekrar)</label>
+          <input id="setupPw2" type="password" autocomplete="new-password" placeholder="Parolayı tekrar girin" />
+        </div>
+        <div class="warn-box">
+          <svg viewBox="0 0 24 24" class="ic-warn"><path d="M12 2 1 21h22L12 2zm0 6a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1zm0 9.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
+          <span><strong>Bu parola geri alınamaz.</strong> Unutursanız kasadaki hiçbir kayda erişemezsiniz; bir kurtarma yolu yoktur.</span>
+        </div>
+        <button class="btn primary block" id="setupBtn" type="button">Kasayı Oluştur</button>
+        <div class="gate-err" id="setupErr"></div>
+      </div>
+
+      <!-- Kilit açma -->
+      <div id="unlockForm" hidden>
+        <p class="gate-sub">Kasanız kilitli. Devam etmek için master parolanızı girin.</p>
+        <div class="field">
+          <label for="unlockPw">Master parola</label>
+          <div class="pw-row">
+            <input id="unlockPw" type="password" autocomplete="current-password" placeholder="Master parola" />
+            <button class="icon-btn" data-toggle="unlockPw" title="Göster/Gizle" type="button">
+              <svg class="ic-eye" viewBox="0 0 24 24"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn primary block" id="unlockBtn" type="button">Kilidi Aç</button>
+        <div class="gate-err" id="unlockErr"></div>
+      </div>
+    </div>
+    <div class="gate-foot">Tüm veriler yalnızca bu bilgisayarda, şifreli olarak saklanır.</div>
+  </div>
+
+  <!-- ================= ANA UYGULAMA ================= -->
+  <div id="app" class="app" hidden>
+    <!-- SOL: etiketler -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <svg class="brand-logo sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/>
+        </svg>
+        <span>PassHolder</span>
+      </div>
+      <nav class="tag-nav" id="tagNav"></nav>
+      <div class="side-foot">
+        <button class="side-link" id="btnHealth" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.65-9.5 9-9.5 9z"/></svg>
+          Sağlık Paneli
+        </button>
+        <button class="side-link" id="btnSettings" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 4a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L16.3 3h-4l-.4 2.4a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg>
+          Ayarlar
+        </button>
+        <button class="side-link" id="btnBackup" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2-4.9V10h5V5h-2.1A9 9 0 0 0 12 3z"/></svg>
+          Yedekle / Geri Yükle
+        </button>
+        <button class="side-link danger" id="btnLock" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>
+          Kilitle
+          <span class="lock-timer" id="lockTimer"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ORTA: liste -->
+    <section class="list-pane">
+      <div class="list-head">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" class="ic-search"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.7 4.7 1.4-1.4-4.7-4.7A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+          <input id="search" type="text" placeholder="Ara… (Ctrl+K)" autocomplete="off" />
+        </div>
+        <button class="btn primary" id="btnNew" type="button" title="Yeni kayıt (Ctrl+N)">
+          <svg viewBox="0 0 24 24"><path d="M11 5v6H5v2h6v6h2v-6h6v-2h-6V5z"/></svg>
+          Yeni
+        </button>
+      </div>
+      <div class="list-scroll" id="entryList"></div>
+    </section>
+
+    <!-- SAĞ: detay -->
+    <section class="detail-pane" id="detailPane">
+      <div class="detail-empty" id="detailEmpty">
+        <svg viewBox="0 0 24 24" class="empty-ic"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>
+        <p>Bir kayıt seçin ya da yeni bir kayıt oluşturun.</p>
+      </div>
+      <div class="detail-content" id="detailContent" hidden></div>
+    </section>
+  </div>
+
+  <!-- ================= MODALLAR ================= -->
+  <div class="modal-root" id="modalRoot" hidden></div>
+
+  <!-- Toast / bildirim -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
